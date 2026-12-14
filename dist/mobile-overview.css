@@ -1,0 +1,85 @@
+/* Compact default view: progress → member card → awards and optional rankings. */
+@media(min-width:661px){
+ #home-ranking[open]{display:contents}
+ #home-ranking>summary{display:none}
+}
+@media(max-width:660px){
+ body>header{padding:12px;align-items:center}
+ body>header .holding-descriptor{display:none}
+ body>header .holding-wordmark{font-size:1.02rem}
+ body>header .demo{display:block;font-size:.72rem;line-height:1.22;text-align:right;padding:5px 7px}
+ main{padding:12px 12px calc(68px + env(safe-area-inset-bottom))}
+ #home .hero{padding:12px;gap:2px}
+ #home .hero-copy{width:100%}
+ #home .hero-copy>.eyebrow,#home .hero-intro{display:none}
+ #home h1{font-size:1.65rem;line-height:1.12;margin:0 0 10px}
+ #home .home-progress{padding:10px;border-radius:14px}
+ #home .progress-head{align-items:flex-start}
+ #home .progress-head>div{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;min-width:0}
+ #home .progress-head>div>span{font-size:.875rem}
+ #home .progress-head strong{font-size:1.72rem;white-space:nowrap}
+ #home .progress-count{flex:none;font-size:.75rem;padding:5px 6px}
+ #home .home-progress progress{height:7px;margin:6px 0 8px}
+ #home .focus-goal{padding:6px 8px}
+ #home .focus-goal span{font-size:.71rem}
+ #home .focus-goal b{display:inline;font-size:.94rem;margin-left:6px}
+ #home .focus-goal p{font-size:.875rem;line-height:1.28;margin:2px 0 0}
+ #home .holding-actions{margin:8px 0 0;gap:0 9px}
+ #home .holding-actions .primary{padding:7px 10px}
+ #home .holding-actions a{font-size:.84rem}
+ #home .demo-options{margin-top:0}
+ #home .demo-options summary{font-size:.875rem}
+ #home .scene{height:369px}
+ #home .tag-wrap{top:15px;left:3%;height:272px}
+ #home .tag-wrap,#home .identity{touch-action:pan-y pinch-zoom}
+ #home .identity .tag-front{padding-block:14px 11px;gap:5px}
+ #home .identity .tag-back{padding-block:11px;gap:4px}
+ #home .identity .tag-back dl{gap:1px}
+ #home .identity .tag-back dd{margin:1px 0}
+ #home .cartoon-mascot.human{bottom:79px}
+ #home .drag-controls{bottom:24px}
+ #home .caption{bottom:3px;left:0;line-height:1.2}
+ #home .collection{padding:12px;margin:12px 0}
+ #home .collection>.eyebrow,#home .collection>p{display:none}
+ #home .collection h2{font-size:1.2rem;margin:0 0 9px}
+ #home #highestBadges{gap:7px}
+ #home .featured-award>img{width:54px}
+ #home .earned-showcase h3{margin-bottom:5px}
+ #home .collection-link{margin:0;font-size:.875rem}
+ #home-ranking{background:white;border:1px solid var(--holding-border);border-radius:14px;padding:0 11px}
+ #home-ranking>summary{display:flex;align-items:center;min-height:48px;gap:8px;font-size:1rem;font-weight:750;color:#225941;cursor:pointer}
+ #home-ranking>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+ #home-ranking[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+ #home-ranking>summary small{font-size:.875rem;margin-left:auto;text-align:right}
+ #home-ranking>summary::-webkit-details-marker{display:none}
+ #home-ranking .sectionhead{margin-top:8px}
+ #home-ranking .sectionhead h2{display:none}
+ #home-ranking .sectionhead .eyebrow{display:none}
+ main>.foot{margin-top:12px;padding:11px 0 0;line-height:1.3}
+ main>.foot>span:first-child{display:none}
+ .reward-panel .rw-head{padding:12px;gap:8px}
+ .reward-panel .rw-spin-grid{gap:8px}
+ .reward-panel .rw-product-art{height:105px}
+}
+@media(max-width:660px){
+ body>header .holding-wordmark{white-space:nowrap}
+ #home .holding-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}
+ #home .holding-actions .primary{justify-content:center;font-size:.875rem}
+ #home .badge-jump-desktop{display:none}
+ #home .badge-jump-mobile{display:inline}
+ #home .scene{height:392px}
+ #home .tag-wrap{height:296px}
+ #home .cartoon-mascot.human{width:68px!important;height:100px!important;bottom:11px;right:-2px}
+ #home .drag-controls{bottom:24px;width:calc(100% - 70px);justify-content:flex-start}
+ #home .drag-controls>span{flex-basis:100%}
+ #home .drag-controls button{padding-inline:8px}
+ #home .caption{max-width:calc(100% - 70px);bottom:0}
+ #home .collection-link{line-height:1.25}
+}
+@media(min-width:661px){.badge-jump-mobile{display:none}}
+@media(max-width:350px){
+ #home .progress-head>div{display:grid;gap:1px}
+ #home .progress-head>div>span{font-size:.78rem}
+ #home .focus-goal b{margin-left:4px}
+ main>nav button{font-size:.78rem}
+}

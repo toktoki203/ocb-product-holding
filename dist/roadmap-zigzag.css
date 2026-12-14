@@ -1,0 +1,47 @@
+.road-legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin:20px auto 0;max-width:900px;color:#395f51;font-size:13px;font-weight:650}
+.road-legend span{display:inline-flex;align-items:center;gap:6px}
+.road-legend i{width:10px;height:10px;border:1px solid #638e76;border-radius:50%;background:#167854}
+.road-legend span:nth-child(2) i{background:#d2eedc;border:2px solid #168052}
+.road-legend span:last-child i{background:#e8f0ea}
+.journey.zig-road{--rail:clamp(80px,12vw,132px);--road-gap:18px;display:grid;gap:var(--road-gap);list-style:none;padding:0;margin:28px auto 44px;max-width:900px}
+.journey.zig-road::before{display:none}
+.zig-stop{display:grid;grid-template-columns:minmax(0,1fr) var(--rail) minmax(0,1fr);align-items:start;position:relative;min-width:0}
+.zig-stop .road-rail{position:absolute;left:calc(50% - var(--rail)/2);width:var(--rail);top:30px;height:calc(100% + var(--road-gap));pointer-events:none;z-index:0}
+.road-connector{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.road-connector path{fill:none;stroke:#a5bfae;stroke-width:2.5;stroke-dasharray:4 5;stroke-linecap:round}
+.done .road-connector path{stroke:#388463;stroke-dasharray:none}
+.road-flag{position:absolute;top:0;left:30%;transform:translate(-50%,-50%);width:39px;height:39px;display:grid;place-items:center;border:1px solid #a6c0ae;border-radius:50%;background:#edf4ed;color:#628e74;box-shadow:0 0 0 4px #f4f8f6}
+.lane-right .road-flag{left:70%}
+.done .road-flag{color:#157953;border-color:#74ac8e;background:#e4f5e9}
+.next .road-flag{color:#08693d;border:2px solid #168052;background:#ddf6e6;box-shadow:0 0 0 4px #f4f8f6,0 0 0 7px #d7eee0}
+.locked .flag-cloth{fill:#d0e5d6}
+.zig-card{min-width:0;position:relative;z-index:1;border:1px solid #d6e6db;border-radius:13px;background:#fff;text-align:left;padding:14px 17px}
+.lane-left .zig-card{grid-column:1}
+.lane-right .zig-card{grid-column:3}
+.next .zig-card{border:2px solid #258358;background:#f3fbf5;padding:13px 16px}
+.locked .zig-card{background:#f9fbf9}
+.zig-card-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:5px 11px}
+.zig-card .station-label{font-size:11px;color:#46695a}
+.zig-state{font-size:11px;font-weight:730;color:#3f6455;background:#e9f1eb;padding:3px 7px;border-radius:5px}
+.done .zig-state{color:#146348;background:#e3f4e8}
+.next .zig-state{color:#125e3e;background:#d5efdd}
+.zig-card-detail{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.zig-card-detail img{width:48px;height:48px}
+.locked .zig-card-detail img{opacity:.58;filter:saturate(.6)}
+.zig-card h3{margin:0 0 3px;font-size:17px;line-height:1.2;color:#154935}
+.zig-card p{margin:0;color:#416557;font-size:12px;line-height:1.4}
+.zig-card button{min-height:44px;border:1px solid #a8caba;border-radius:7px;padding:6px 11px;background:#fdfefd;color:#195d45;font-size:13px}
+.zig-card button:focus-visible{outline:2px solid #125d42;outline-offset:3px}
+@media(max-width:660px){
+ .journey.zig-road{--rail:43px;--road-gap:11px;margin-top:21px}
+ .zig-stop{grid-template-columns:var(--rail) minmax(0,1fr);column-gap:6px}
+ .zig-stop .road-rail{left:0;top:28px}
+ .zig-stop .zig-card{grid-column:2;padding:11px 10px}.zig-stop.next .zig-card{padding:10px 9px}
+ .road-flag{width:29px;height:29px;box-shadow:0 0 0 2px #f4f8f6}
+ .road-flag svg{width:19px;height:19px}
+ .next .road-flag{box-shadow:0 0 0 2px #f4f8f6,0 0 0 4px #d7eee0}
+ .zig-card-detail{grid-template-columns:38px minmax(0,1fr);gap:7px}
+ .zig-card-detail img{width:38px;height:38px}
+}
+
+.journey.zig-road{grid-template-columns:minmax(0,1fr);grid-auto-flow:row}

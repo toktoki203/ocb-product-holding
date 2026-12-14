@@ -1,0 +1,28 @@
+.demo-profile{gap:8px;flex-wrap:wrap}.demo-profile a,.peer-osun a{color:#216743;text-decoration:underline;text-underline-offset:3px;font-weight:750}
+.identity #tag-demo-id{font-size:11px;margin-top:4px}
+.identity .tag-front .avatar{width:48px;height:48px;font-size:1.15rem;margin:10px 0 7px}
+.identity .tag-front .nametag-awards{margin-top:7px}
+.nametag-awards-row{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 auto}
+.nametag-awards-row[hidden]{display:none}
+.identity .nametag-award{
+ display:grid;place-items:center;padding:2px;min-width:0;
+ width:min(44px,calc((100% - 16px)/5));height:44px;
+ border:1px solid #4a644b38;border-radius:10px;
+ background:#fffaf0bc;box-shadow:0 1px 2px #1b4f2e13;color:#173c2d;cursor:pointer;
+}
+.identity .nametag-award img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.identity .nametag-award:is(:hover,:focus-visible){border-color:#217344;background:#fffefa}
+.identity .nametag-award:focus-visible{outline:2px solid #216743;outline-offset:1px}
+.nametag-awards-caption{display:grid;align-content:center;min-height:30px;margin:2px 0 0;color:#315744;font-size:.75rem;font-weight:650;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.identity .tag-front .rankline{gap:6px;margin-top:5px;padding-top:9px}
+@media(max-width:660px){
+ .identity .tag-front .avatar{margin:5px 0 4px}
+ .identity .tag-front .nametag-awards{margin-top:5px}
+ .identity .nametag-awards-row{gap:3px}
+ .identity .nametag-award{width:min(44px,calc((100% - 12px)/5))}
+ .identity .tag-front .rankline{font-size:.75rem;padding-top:8px}
+}
+.peer-osun img{flex:none;object-fit:contain}.peer-osun small,.peer-osun b{display:block}.peer-osun small{font-size:10px;line-height:1.2;letter-spacing:.035em;color:#39644f}
+.peer-osun{display:flex;gap:10px;align-items:center;background:#f1faf4;border:1px solid #cde8d5;padding:8px;border-radius:12px;margin-bottom:10px}.peer-osun a{margin-left:auto;font-size:13px}
+/* Keep all five interactive badges reachable where the mascot overlaps the card. */
+@media(max-width:660px){#home .tag-wrap{z-index:7}}
