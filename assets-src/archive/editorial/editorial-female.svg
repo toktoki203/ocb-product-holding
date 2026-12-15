@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 248" fill="none">
+<title>Minh họa nữ trong vest xanh</title>
+<defs><clipPath id="frame"><path d="M10 23h180v210H10z"/></clipPath></defs>
+<path d="M20 234h158M165 31h14v14M21 197v22h15" stroke="#91a498" stroke-width="1"/>
+<g clip-path="url(#frame)">
+<path d="M69 81c0-24 15-37 34-37 21 0 36 15 36 38l-2 31c0 12 7 19 10 25-12 5-22 6-33 3l-26-1c-8 4-17 2-25-3 8-11 8-22 7-34l-1-22Z" fill="#292d28"/>
+<path d="M36 241l7-58c2-15 10-24 24-30l24-8h24l20 7c16 6 24 16 26 29l9 60H36Z" fill="#235746"/>
+<path d="M39 241l5-55c2-12 8-22 21-28l17-7 5 51 7 39H39Z" fill="#316754"/>
+<path d="M137 154c13 5 21 14 24 28l9 59h-55l10-43 12-44Z" fill="#19483b"/>
+<path d="M91 123v25l13 16 15-16-3-25" fill="#c79170"/>
+<path d="M92 134c7 5 16 5 24 0l-1-12H92v12Z" fill="#b17c5f"/>
+<path d="M90 145l15 15 15-15 9 18-15 66H94l-16-65 12-19Z" fill="#f5f2e8"/>
+<path d="M88 151l17 13 16-13m-24 17 7 15 9-15" stroke="#a0afa3" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84 148l-13 24 10 7-5 12 24 43-11-58-5-28Zm42 1 11 23-10 8 5 11-26 44 14-56 6-30Z" fill="#3b735e"/>
+<path d="M57 181l-6 38m102-37 5 39m-93 9h23m41-36h16" stroke="#142f27" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M135 193l5-4 4 4h-9Z" fill="#dbcfad"/>
+<path d="M81 80c-6-3-10 2-8 12 1 6 5 10 9 8l-1-20Zm45 0c6-3 10 2 8 11-1 5-4 10-9 9l1-20Z" fill="#cc9977"/>
+<path d="M80 65c4-11 19-17 31-14 13 4 18 15 18 29l-1 22c-1 18-12 32-24 32-11 0-21-14-23-27l-3-23 2-19Z" fill="#dba883"/>
+<path d="M76 89l4-16c9-4 18-12 23-20 5 12 13 18 25 21l3 18 4-13c0-20-13-33-32-33-17 0-29 13-30 29l3 14Z" fill="#2b302a"/>
+<path d="M78 66c4-11 14-16 26-17-5 8-16 14-26 17Zm29-17c10 0 20 6 23 16-9-7-17-6-23-16Z" fill="#444e44"/>
+<path d="M87 85c4-2 7-2 11 0m12 0c4-2 7-2 11 0m-17 4-3 12 4 2m-8 9c5 3 10 3 15-1" stroke="#634439" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 90v2m23-2v2" stroke="#272921" stroke-width="2.1" stroke-linecap="round"/>
+<path d="M80 102a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm48 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" fill="#f1d6a2"/>
+</g></svg>

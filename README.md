@@ -21,3 +21,10 @@ node --test tests/*
 - `tests/`: kiểm tra hành vi demo.
 
 Ảnh chụp mã nguồn từ bản v23, commit gốc `afcef25c6de07700ec1fdd1d5a90daf816610725`. Không nhập lịch sử hoặc cấu hình hosting nội bộ. Repo này không tự triển khai site.
+
+## Asset và prompt
+
+- [Danh mục asset](assets-src/ASSET-MANIFEST.md): hình nhân vật, huy hiệu OSUNFEST, đường mòn, quà và hai SVG bản thử.
+- [Prompt dựng lại v23 và blueprint](prompts/): brief, giới hạn demo và tiêu chí nghiệm thu.
+
+Đây là bản demo, không phải hệ thống chính thức hay bộ nhận diện phát hành lại. Việc công khai repository không cấp quyền sử dụng tên/logo/artwork của bên thứ ba.
