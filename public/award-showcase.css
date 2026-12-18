@@ -1,0 +1,50 @@
+/* Keep the v18 footer geometry while giving the award art more of the face. */
+.identity .tag-front .nametag-awards-row{gap:3px}
+.identity .tag-front .nametag-award{
+ width:min(53px,calc((100% - 12px) / 5));height:54px;padding:1px;
+}
+.identity .tag-front .nametag-award img{object-fit:contain}
+@media(max-width:660px){
+ #home .tag-wrap{width:min(87%,312px)}
+ .identity .tag-front .nametag-awards-row{gap:2px}
+ .identity .tag-front .nametag-award{width:min(51px,calc((100% - 8px) / 5));height:52px}
+}
+#highestBadges.best-badges{
+ grid-template-columns:minmax(0,1fr);align-items:stretch;gap:14px;
+}
+#highestBadges.has-monthly-medal{grid-template-columns:minmax(175px,.86fr) minmax(0,2fr)}
+#highestBadges.has-monthly-medal:has(.featured-award:only-child){grid-template-columns:minmax(0,310px)}
+.featured-award{
+ display:flex;align-items:center;gap:12px;text-align:left;min-width:0;height:100%;
+ padding:14px 13px;border:1px solid #ddbf6b;border-radius:15px;
+ color:#4c3b1b;background:linear-gradient(130deg,#fffdf4,#f8ebc1);
+}
+.featured-award>img{width:clamp(68px,8vw,108px);height:auto;aspect-ratio:1;object-fit:contain;flex:none}
+.featured-award>span{min-width:0}
+.featured-award span :is(small,b,span){display:block}
+.featured-award small{font-size:.72rem;font-weight:800;letter-spacing:.025em}
+.featured-award b{font-size:1rem;line-height:1.2;margin:4px 0}
+.featured-award span span{font-size:.78rem}
+.earned-showcase{min-width:0;background:#f5faf6;border:1px solid #dbe9df;border-radius:15px;padding:10px 12px}
+.earned-showcase h3{margin:0 0 8px;color:#224d3b;font-size:.91rem}
+.earned-awards-row{display:flex;gap:7px;flex-wrap:nowrap;align-items:stretch}
+.earned-award{
+ flex:0 1 113px;min-width:0;padding:7px 5px;border:1px solid #cfe2d5;
+ border-radius:10px;background:#fff;color:#234d3b;display:flex;flex-direction:column;
+ align-items:center;justify-content:flex-start;gap:5px;
+}
+.earned-award img{width:min(100%,68px);height:auto;aspect-ratio:1;object-fit:contain}
+.earned-award b{
+ font-size:.8rem;line-height:1.18;font-weight:700;display:-webkit-box;
+ -webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;min-height:2.36em;
+}
+.earned-award:is(:hover,:focus-visible),.featured-award:is(:hover,:focus-visible){border-color:#4e8063}
+@media(max-width:710px){#highestBadges.has-monthly-medal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:660px){
+ .featured-award{padding:7px 10px}
+ .featured-award>img{width:72px}
+ .earned-showcase{padding:8px 6px}
+ .earned-awards-row{gap:4px}
+ .earned-award{flex:0 1 72px;padding:5px 3px}
+ .earned-award b{font-size:.72rem}
+}

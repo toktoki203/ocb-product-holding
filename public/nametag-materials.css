@@ -1,0 +1,50 @@
+/* Tier materials live only on the nametag. Artwork, text, and real membership stay independent. */
+.identity[data-tier="silver"]{
+ --m1:#fafafa;--m2:#9da0a5;--m3:#d3d5d7;--mink:#383d44;
+ --silver-metal:repeating-linear-gradient(0deg,#42474e09 0 1px,#ffffff40 1px 2px,transparent 2px 4px),linear-gradient(147deg,#fbfbfb 0%,#dedfe1 26%,#f4f4f5 44%,#d0d2d5 71%,#abb0b4 100%);
+}
+.identity[data-tier="silver"] :is(.tag-front,.tag-back){
+ background:var(--silver-metal);
+ box-shadow:inset 0 0 0 3px #f9f9f9,inset 0 0 0 6px #8e9398,inset 0 0 0 8px #f0f1f2,0 18px 28px #35414826;
+}
+.identity[data-tier="silver"] :is(.tag-front,.tag-back)::after{
+ background:linear-gradient(106deg,transparent 26%,#ffffff0a 39%,#ffffff72 50%,#ffffff18 59%,transparent 72%);
+ animation:none;opacity:0;transform:translateX(-105%);
+}
+.identity[data-tier="silver"].material-shine :is(.tag-front,.tag-back)::after{animation:brushed-sweep 1.7s ease-out both}
+.identity[data-tier="silver"] .tag-edge{
+ background:linear-gradient(90deg,#91959b,#e8e9ea 40%,#72777e);
+}
+.identity[data-tier="silver"] .tag-front .avatar{background:#e8e8ea;border:1px solid #9a9fa4;color:#383e46}
+.identity[data-tier="silver"] .tag-front .pill{background:#f9f9fa;color:#393e44;border-color:#8b9095}
+.identity[data-tier="silver"] .tag-front :is(.meta,.holding>span,.nametag-awards-caption){color:#333c43}
+.identity[data-tier="diamond"]{
+ --m1:#f0fdff;--m2:#4778ae;--m3:#c8ecfc;--mink:#173d69;
+ --diamond-prism:linear-gradient(148deg,transparent 18%,#ffffff80 18.3%,transparent 18.75%),linear-gradient(32deg,transparent 17%,#f7fdffbb 17.3%,transparent 17.85%),linear-gradient(150deg,transparent 76%,#e3e4ff95 76.2% 87%,transparent 87.3%),conic-gradient(from 132deg at 96% 10%,#dde2ff 0deg 49deg,#9bdbf3 49deg 104deg,#effbff 104deg 148deg,#c6daf7 148deg 225deg,#edf9ff 225deg 259deg,#aad7ef 259deg 315deg,#dde2ff 315deg),linear-gradient(133deg,#eefbff,#c4ebfb 62%,#b7c8f9);
+}
+.identity[data-tier="diamond"] :is(.tag-front,.tag-back){
+ background:var(--diamond-prism);
+ box-shadow:inset 0 0 0 3px #f5fcff,inset 0 0 0 6px #4981b4,inset 0 0 0 8px #d9f4ff,0 19px 29px #356ba747,0 0 20px #93d0ff4d;
+}
+.identity[data-tier="diamond"] :is(.tag-front,.tag-back)::after{
+ background:linear-gradient(128deg,transparent 30%,#e2f8ff36 37%,#b3eaff88 43%,#fff 48%,#ddecffbb 49%,#cbbaff8c 53%,transparent 66%);
+ clip-path:polygon(36% 0,65% 0,100% 37%,55% 100%,24% 100%,0 56%);
+ animation:none;opacity:0;transform:translate(-104%,65%);
+}
+.identity[data-tier="diamond"].material-shine :is(.tag-front,.tag-back)::after{animation:prism-sweep 1.12s cubic-bezier(.17,.66,.26,.98) both}
+.identity[data-tier="diamond"] .tag-edge{
+ background:linear-gradient(140deg,#5b8fc6,#c0f2ff 30%,#90b5ed 62%,#6666a1);
+}
+.identity[data-tier="diamond"] .tag-front .avatar{background:linear-gradient(150deg,#f3fdff,#c3eafd 50%,#cfcffd 50%);border:1px solid #497bae;color:#184874}
+.identity[data-tier="diamond"] .tag-front .pill{background:#ecf9ff;color:#173d69;border-color:#5889b9}
+.identity[data-tier="diamond"] .tag-front :is(.meta,.holding>span,.nametag-awards-caption){color:#193f61}
+.identity[data-tier="diamond"] :is(.tag-front,.tag-back)::before{
+ content:"";position:absolute;right:12px;bottom:12px;width:25px;height:25px;
+ clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+ background:#f9ffff;opacity:.87;pointer-events:none;
+}
+.identity[data-tier="diamond"].material-shine :is(.tag-front,.tag-back)::before{animation:facet-flare 1.18s ease-out both}
+@keyframes brushed-sweep{0%{opacity:0;transform:translateX(-105%)}25%{opacity:.74}75%{opacity:.5}100%{opacity:0;transform:translateX(106%)}}
+@keyframes prism-sweep{0%{opacity:0;transform:translate(-104%,65%)}35%{opacity:.76}68%{opacity:.43}100%{opacity:0;transform:translate(105%,-65%)}}
+@keyframes facet-flare{0%,100%{opacity:.87;transform:none}47%{opacity:1;transform:scale(1.36)}}
+@media(prefers-reduced-motion:reduce){.identity.material-shine :is(.tag-front,.tag-back)::before,.identity.material-shine :is(.tag-front,.tag-back)::after{animation:none!important}}

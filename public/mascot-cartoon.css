@@ -1,0 +1,15 @@
+/* One visual family: use the leaderboard SVG and hold the body still; animate only the face. */
+.holding-wordmark{font-size:clamp(1.25rem,3.05vw,1.8rem);line-height:1.1;font-weight:825;letter-spacing:-.045em;color:#1b5140}
+.tag-back h2{font-weight:850;font-size:clamp(1.55rem,4vw,2.2rem);letter-spacing:-.045em;color:#235741}
+.scene .cartoon-mascot.human{border:0;box-shadow:none;filter:none;background:transparent;overflow:visible;isolation:isolate}
+.cartoon-stage{position:absolute;inset:auto 0 4px 0;display:block;width:100%;aspect-ratio:118/155;pointer-events:none}
+.scene .cartoon-mascot .rank-toon.rank-companion{display:block;width:100%;height:100%}
+.scene .cartoon-mascot .rank-companion svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.cartoon-mascot .speech{bottom:calc(100% + 3px)}
+.rank-companion .rank-eyes{transform-box:fill-box;transform-origin:50% 60%}
+.cartoon-mascot .is-greeting .rank-head{animation:hero-nod .94s ease-in-out both}
+.cartoon-mascot .is-greeting .rank-eyes{animation:hero-blink .94s ease-in-out both}
+@keyframes hero-nod{0%,100%{transform:none}38%{transform:translateY(2px) scaleY(.955) rotate(-2deg)}72%{transform:translateY(.25px) scaleY(.997)}}
+@keyframes hero-blink{0%,25%,45%,100%{transform:scaleY(1)}34%{transform:scaleY(.12)}}
+@media(max-width:650px){.scene .cartoon-mascot.human{right:0}.cartoon-mascot .speech{right:0;left:auto;bottom:calc(100% - 37px)}}
+@media(prefers-reduced-motion:reduce){.scene .cartoon-mascot,.scene .cartoon-mascot *{animation:none!important;transition:none!important}}

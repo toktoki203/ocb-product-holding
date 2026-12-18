@@ -1,0 +1,14 @@
+.focus-goal p{margin:4px 0 0;line-height:1.3;color:#204838}
+.focus-goal strong{font-size:1.04rem}
+.rank-view-picker{display:flex;flex-wrap:wrap;gap:6px}
+.rank-view-picker button{min-height:44px;font-size:.875rem;padding:8px 10px;font-weight:650}
+.rank-view-picker button[aria-pressed="true"]{background:#def0e5;border-color:#418164;color:#174432}
+.stage-status{display:block;margin-top:3px;font-size:.8rem;color:#38574a}
+@media(max-width:660px){
+ #home .focus-goal p{margin-top:3px}
+ #home .focus-goal strong{font-size:.96rem}
+ #home-ranking>summary>span{flex:none}
+ #home-ranking>summary small{font-size:.78rem;line-height:1.2}
+ #home-ranking .rank-view-picker{gap:4px}
+ #home-ranking .rank-view-picker button{font-size:.81rem;padding-inline:7px}
+}
