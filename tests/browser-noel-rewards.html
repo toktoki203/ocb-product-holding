@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>QA · Quà Noel</title><pre id="result">Đang thử…</pre><iframe id="mobile" title="Bản thử trên mobile 320 px" width="320" height="700" src="about:blank" style="border:0"></iframe>
+<script type="module">
+let f=document.querySelector('iframe'),out=document.querySelector('#result');
+for(const k of ['product-holding:noel:2026:rewards-v1','product-holding:noel:2026:v1']) localStorage.removeItem(k);
+await new Promise(r=>{f.addEventListener('load',r,{once:true});f.src='./';});
+let d=f.contentDocument,w=f.contentWindow;
+const check=[],ok=(s,b)=>check.push((b?'PASS ':'FAIL ')+s),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const el=id=>d.getElementById(id), room=()=>el('noel-room'), theme=()=>d.documentElement.classList.contains('ph-noel-theme'), balance=()=>d.querySelector('#rewards-shop [data-rw-balance]').textContent;
+const old=balance();
+ok('Không tự mở thiệp / không tự bật theme',!room().open&&!theme()&&el('noel-snow').hidden);
+el('noel-open').click();await wait(340);
+ok('Bộ sticker xám và chưa thể dùng',room().open&&room().classList.contains('noel-locked')&&Array.from(d.querySelectorAll('.noel-piece')).every(b=>b.disabled));
+el('noel-canvas').click();ok('Không lách khóa qua cây thông',d.querySelectorAll('.noel-placed').length===0);
+el('noel-to-rewards').click();await wait(80);
+ok('Đi đúng tab Đổi quà, đóng thiệp',!room().open&&d.querySelector('nav [data-tab="rewards-shop"]').getAttribute('aria-current')==='page');
+el('noel-redeem-pack').click();
+ok('Đổi sticker độc lập không bật theme',el('noel-redeem-pack').disabled&&!theme());
+el('noel-redeem-theme').click();
+ok('Đổi theme bật giao diện nhưng không tự mở thiệp',theme()&&!room().open);
+ok('Không trừ điểm và không tràn ngang',balance()===old&&d.documentElement.scrollWidth<=320);
+if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ ok('Tuyết chỉ chạy sau đổi theme',!el('noel-snow').hidden);
+ el('noel-toggle-snow').click();ok('Tắt được hiệu ứng tuyết',el('noel-snow').hidden&&theme());
+} else ok('Giảm chuyển động không chạy tuyết',el('noel-snow').hidden);
+d.querySelector('nav [data-tab="home"]').click();el('noel-open').click();await wait(340);
+ok('Sticker chỉ có màu và tương tác sau đổi',!room().classList.contains('noel-locked')&&Array.from(d.querySelectorAll('.noel-piece')).every(b=>!b.disabled));
+d.querySelector('.noel-piece').click();el('noel-canvas').click();ok('Treo được món sau khi đổi',d.querySelectorAll('.noel-placed').length===1);
+await new Promise(r=>{f.addEventListener('load',r,{once:true});w.location.reload();});
+d=f.contentDocument;w=f.contentWindow;ok('Bật lại trang nhớ đồ đã đổi, không tự mở thiệp',theme()&&el('noel-redeem-pack').disabled&&!room().open);
+el('noel-redeem-theme').click();ok('Tắt theme không khóa lại bộ sticker',!theme()&&el('noel-redeem-pack').disabled&&el('noel-snow').hidden);
+out.textContent=check.join('\n');
+</script>

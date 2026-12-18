@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node scripts/sync-dist.cjs && node --test tests/*",
+    "build": "node scripts/sync-dist.cjs && node --test",
     "lint": "node --check server.js scripts/sync-dist.cjs public/character.js public/demo-bridge.js public/holding-motion.js public/holding-refine.js public/mascot-cartoon.js public/mobile-overview.js public/nametag-awards-data.js public/passport.js public/personal-rank.js public/rank-cartoon.js public/rewards-model.js public/rewards.js public/roadmap-pictograms.js public/upgrade.js",
-    "test": "node scripts/sync-dist.cjs && node --test tests/*"
+    "test": "node scripts/sync-dist.cjs && node --test"
   },
   "dependencies": {
     "express": "^4.21.2"

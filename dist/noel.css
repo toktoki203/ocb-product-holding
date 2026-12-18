@@ -1,0 +1,105 @@
+#noel-open.noel-letter{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;min-height:92px;margin:12px 0;padding:10px 18px 10px 21px;border:1px solid #d7c9ad;border-radius:15px;background:#fbf3df;color:#3c3028;box-shadow:0 2px 0 #eaddc3;text-align:left;cursor:pointer;transition:border-color .18s,background .18s;isolation:isolate}
+#noel-open.noel-letter:before{content:"";position:absolute;inset:0 auto 0 0;width:6px;border-radius:15px 0 0 15px;background:repeating-linear-gradient(145deg,#a64b51 0 7px,#f7e8cb 7px 14px,#557762 14px 21px,#f7e8cb 21px 28px);z-index:-1}
+#noel-open.noel-letter:hover{border-color:#ac8669;background:#fff6e4}
+.noel-letter-copy{display:grid;gap:2px;min-width:0}
+.noel-edition{font-size:.75rem;letter-spacing:.13em;font-weight:800;color:#8f4548}
+.noel-letter-copy strong{font-family:Georgia,"Times New Roman",serif;font-size:1.37rem;font-weight:700;line-height:1.14}
+.noel-letter-copy>span:last-child{font-size:.84rem;line-height:1.27;color:#655747}
+.noel-envelope{position:relative;display:block;isolation:isolate;flex:none;width:91px;height:56px;margin-right:3px;border-radius:5px;background:#f2d9ab;border:1px solid #be9a70;box-shadow:3px 4px 0 #e2c9a2;perspective:400px}
+.noel-envelope:before{content:"";position:absolute;inset:0;background:#e7c597;clip-path:polygon(0 100%,50% 29%,100% 100%)}
+.noel-flap{position:absolute;inset:0;background:#f9e8c0;clip-path:polygon(0 0,100% 0,50% 76%);transform-origin:top center;z-index:1}
+.noel-envelope img{position:absolute;z-index:2;right:3px;top:-6px;max-width:unset;transform:rotate(11deg);transform-origin:50% 60%;animation:noel-stamp 2.7s ease 2}
+#noel-open:hover img,#noel-open:focus-visible img{animation:noel-stamp .6s ease 1}
+#noel-open.is-opening .noel-flap{animation:noel-unseal .27s ease-in both}
+#noel-open.is-opening img{animation:noel-peel .27s ease-in both}
+@keyframes noel-stamp{0%,72%,100%{transform:rotate(11deg)}78%,88%{transform:rotate(3deg)}83%,94%{transform:rotate(18deg)}}
+@keyframes noel-unseal{to{transform:rotateX(165deg)}}
+@keyframes noel-peel{to{transform:translate(6px,-13px) rotate(26deg);opacity:.1}}
+html:has(#noel-room[open]){overflow:hidden;scrollbar-gutter:stable}
+#noel-room{box-sizing:border-box;width:min(568px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;margin:auto;border:1px solid #b89369;border-radius:18px;overflow:auto;overscroll-behavior:contain;background:#f9ecd2;color:#422f28;box-shadow:0 20px 85px #30211e70}
+#noel-room[open]{animation:noel-reveal .28s cubic-bezier(.22,.7,.35,1)}
+@keyframes noel-reveal{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+#noel-room::backdrop{background:#241b1ad0}
+.noel-inner{padding:clamp(11px,3vw,21px)}
+.noel-heading,.noel-tray-head,.noel-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#noel-room .noel-edition{margin:0 0 3px;color:#8f4548;white-space:normal}
+#noel-room h2{margin:0;font:700 clamp(1.33rem,4.7vw,2rem)/1.08 Georgia,"Times New Roman",serif;color:#3c3028}
+#noel-close{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #dcc4a0;border-radius:50%;background:#fff6e4;color:#553b31;cursor:pointer}
+#noel-room #noel-guide{margin:6px 0 10px;color:#665242;font-size:.875rem;white-space:normal;line-height:1.35}
+.noel-art{position:relative;isolation:isolate;aspect-ratio:500/390;width:min(100%, calc(54dvh * 500 / 390));margin-inline:auto;overflow:hidden;border:1px solid #73533e;border-radius:13px;background:#68463b}
+.noel-art>img{display:block;width:100%;height:100%;pointer-events:none}
+#noel-canvas{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;border-radius:12px;cursor:crosshair;touch-action:manipulation}
+#noel-decor{position:absolute;inset:0;pointer-events:none}
+.noel-placed{position:absolute;display:grid;place-items:center;pointer-events:auto;transform:translate(-50%,-50%);width:44px;height:44px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;touch-action:none;cursor:grab;color:inherit}
+.noel-placed[aria-pressed="true"]{border-color:#ffdf99;background:#243b2ca0}
+.noel-placed svg{display:block;width:clamp(25px,7vw,38px);height:clamp(25px,7vw,38px);filter:drop-shadow(0 2px 1px #27201c90);pointer-events:none}
+.noel-placed.is-new svg{animation:noel-hung .25s ease-out}
+@keyframes noel-hung{0%{scale:.72;rotate:-14deg}65%{scale:1.1;rotate:7deg}100%{scale:1;rotate:0deg}}
+.noel-tray-head{margin:11px 0 6px;font-size:.875rem}
+#noel-count{font-size:.81rem;color:#725847}
+.noel-tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.noel-piece{display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;min-height:56px;padding:3px 1px;border:1px solid #d8bf99;border-radius:10px;background:#fff6e4;color:#503b31;cursor:grab;touch-action:none}
+.noel-piece span{font-size:.73rem;line-height:1.18;white-space:normal}
+.noel-piece svg{width:27px;height:27px;pointer-events:none}
+.noel-piece:hover,.noel-piece[aria-pressed="true"]{border-color:#8b4347;background:#f8e2ca}
+.noel-ghost{position:fixed;z-index:5;width:42px;height:42px;pointer-events:none;transform:translate(-50%,-64%);filter:drop-shadow(0 2px 2px #2e211b8a)}
+.noel-ghost svg{width:100%;height:100%}
+#noel-room #noel-status{margin:0;color:#654f41;font-size:.78rem;line-height:1.25;white-space:normal}
+.noel-foot{min-height:41px;padding-top:3px;flex-wrap:wrap}
+#noel-remove{min-height:44px;padding:3px 7px;border:0;background:transparent;color:#80363e;text-decoration:underline;cursor:pointer;font-size:.82rem}
+#noel-open:focus-visible,#noel-room button:focus-visible{outline:3px solid #926446;outline-offset:3px}
+#noel-canvas:focus-visible{outline-offset:-5px!important;outline-color:#f7d8a0!important}
+#noel-room .noel-placed:focus-visible{outline-color:#f7d8a0}
+@media (max-width:400px){#noel-open.noel-letter{gap:8px;padding-right:12px}.noel-envelope{width:73px;height:47px}.noel-envelope img{width:40px;height:auto}.noel-letter-copy>span:last-child{font-size:.78rem}.noel-piece span{font-size:.68rem}}
+@media (prefers-reduced-motion:reduce){#noel-open *,#noel-room,#noel-room *{animation:none!important;transition:none!important}}
+
+/* Quà demo Noel: tách khỏi ví, voucher và sổ giao dịch. */
+.noel-reward{margin:14px 0;padding:clamp(12px,2.5vw,22px);border:1px solid #dfcdb1;border-radius:16px;background:#fbf3df;color:#3d3027}
+.noel-reward-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.noel-reward-heading img{transform:rotate(8deg);flex:none;margin:4px}
+.noel-reward .noel-edition{margin:0 0 4px;color:#8f4548}
+.noel-reward h2{font:700 1.55rem/1.12 Georgia,"Times New Roman",serif;color:#3d3027;margin:0}
+.noel-reward p:not(.noel-edition){font-size:.87rem;color:#675244;line-height:1.4;margin:4px 0 0}
+.noel-reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.noel-reward-item{display:grid;grid-template-columns:60px minmax(0,1fr);gap:7px 10px;align-items:center;border:1px solid #e5d3b5;border-radius:12px;padding:11px;background:#fffaed}
+.noel-reward-item h3{font-size:1rem;line-height:1.25;color:#4b342a;margin:0}
+.noel-reward-art{grid-row:span 2;height:60px;position:relative;display:grid;place-items:center}
+.noel-reward-stickers svg{position:absolute;width:34px;height:34px}
+.noel-reward-stickers svg:nth-child(1){transform:translate(-11px,-9px) rotate(-12deg)}
+.noel-reward-stickers svg:nth-child(2){transform:translate(12px,3px) rotate(12deg)}
+.noel-reward-stickers svg:nth-child(3){transform:translate(-7px,12px) rotate(-13deg);width:26px;height:26px}
+.noel-reward-stickers.is-locked{filter:grayscale(1);opacity:.6}
+.noel-reward-theme span{position:absolute;width:28px;height:39px;border-radius:5px;border:2px solid #fff7dc;box-shadow:0 0 0 1px #9f7e60}
+.noel-reward-theme span:nth-child(1){background:#e6be82;transform:translate(15px,4px) rotate(19deg)}
+.noel-reward-theme span:nth-child(2){background:#86444b;transform:translate(0,-2px) rotate(2deg)}
+.noel-reward-theme span:nth-child(3){background:#305c4b;transform:translate(-14px,3px) rotate(-17deg)}
+.noel-reward-action{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.noel-reward-action button,#noel-to-rewards{min-height:44px;border:1px solid #823e44;border-radius:8px;background:#823e44;color:#fff8e6;padding:6px 10px;font-weight:750;font-size:.85rem;cursor:pointer}
+.noel-reward-action button:disabled{border-color:#d8d0bd;background:#f3ecdc;color:#625749;cursor:default}
+#noel-toggle-snow{background:#fff7e7;color:#80363e}
+#noel-store-status:empty{display:none}
+#noel-room.noel-locked .noel-piece{filter:grayscale(1);opacity:.65;cursor:not-allowed}
+#noel-room.noel-locked #noel-canvas{cursor:default}
+#noel-to-rewards{margin-block:4px}
+#noel-snow[hidden],#noel-toggle-snow[hidden],#noel-to-rewards[hidden]{display:none!important}
+html.ph-noel-theme{--ph-canvas:#f1e9d9;--ph-white:#fffaf0;--ph-ink:#233d32;--ph-muted:#525e4a;--ph-green:#34614e;--ph-dark:#284638;--ph-border:#d9c6a8;--ph-soft:#f3ebda;--ph-focus:#854049;background:#f1e9d9}
+.ph-noel-theme body>header{background:#274e3c;border-bottom-color:#d8ac72}
+.ph-noel-theme body>header .holding-wordmark{color:#fff1ce}
+.ph-noel-theme body>header .holding-descriptor{color:#f1d9b0}
+.ph-noel-theme body>header .demo{background:#365c4a;border-color:#68826b;color:#fff2d7}
+.ph-noel-theme main>nav button[aria-current="page"]{background:#824048;color:#fff8e9}
+.ph-noel-theme #home .scene{background:linear-gradient(155deg,#e6ebd9,#fff5e6 80%);border-color:#d4c2a3}
+.ph-noel-theme #home .home-progress{background:#f5ecdb}
+.ph-noel-theme #home .collection,.ph-noel-theme #home-ranking,.ph-noel-theme .rw-store,.ph-noel-theme .rw-week,.ph-noel-theme .rw-wheel-card{background:#fffaf0}
+.ph-noel-theme .rw-subnav button[aria-selected="true"],.ph-noel-theme #home .holding-actions .primary{background:#824048;color:#fff8e9}
+.ph-noel-theme footer.foot{border-top-color:#d9c6a8;color:#584c3d}
+#noel-snow{position:fixed;z-index:32;inset:0;pointer-events:none;overflow:hidden}
+#noel-snow:before,#noel-snow:after{content:"";position:absolute;inset:-220px -60px 0;background-image:radial-gradient(circle at 17% 22%,#fffdf6 0 1.4px,#b08b6c78 1.7px,transparent 2.5px),radial-gradient(circle at 69% 52%,#fffdf6 0 1px,#aa896963 1.3px,transparent 2.1px),radial-gradient(circle at 41% 82%,#fffdf6 0 1.1px,#b08b6c70 1.4px,transparent 2.2px);background-size:192px 220px;animation:ph-snow-fall 20s linear infinite;opacity:.7}
+#noel-snow:after{left:-149px;right:-158px;background-position:66px 110px;animation-duration:31s;opacity:.44}
+@keyframes ph-snow-fall{to{transform:translateX(23px) translateY(220px)}}
+@media(max-width:660px){.noel-reward-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#noel-snow{display:none!important}}
+.ph-noel-theme .reward-panel .rw-head{background:#284c3d;border-color:#62745d}
+.ph-noel-theme .reward-panel .rw-head h1{color:#fff5de}
+.ph-noel-theme .reward-panel .rw-head .rw-kicker{color:#f1d09a}
+.ph-noel-theme .reward-panel .rw-head>div:first-child p{color:#e8e9d8}
