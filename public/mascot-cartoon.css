@@ -1,4 +1,3 @@
-/* One visual family: use the leaderboard SVG and hold the body still; animate only the face. */
 .holding-wordmark{font-size:clamp(1.25rem,3.05vw,1.8rem);line-height:1.1;font-weight:825;letter-spacing:-.045em;color:#1b5140}
 .tag-back h2{font-weight:850;font-size:clamp(1.55rem,4vw,2.2rem);letter-spacing:-.045em;color:#235741}
 .scene .cartoon-mascot.human{border:0;box-shadow:none;filter:none;background:transparent;overflow:visible;isolation:isolate}
@@ -13,3 +12,24 @@
 @keyframes hero-blink{0%,25%,45%,100%{transform:scaleY(1)}34%{transform:scaleY(.12)}}
 @media(max-width:650px){.scene .cartoon-mascot.human{right:0}.cartoon-mascot .speech{right:0;left:auto;bottom:calc(100% - 37px)}}
 @media(prefers-reduced-motion:reduce){.scene .cartoon-mascot,.scene .cartoon-mascot *{animation:none!important;transition:none!important}}
+
+/* Size the An artwork inside the free space to the right of the nametag. */
+#home #mascotTalk[data-an]{
+ width:min(208px,max(29%,calc(100% - 328px)))!important;
+ height:auto!important;
+ aspect-ratio:9/10;
+ right:-6px;
+}
+#mascotTalk[data-an] .cartoon-stage{inset:0;aspect-ratio:9/10}
+#character>.an-banker{position:static;display:block;width:100%;height:100%;pointer-events:none}
+#toast>.an-banker{
+ position:absolute;left:50%;bottom:100%;transform:translateX(-50%);
+ width:clamp(100px,28vw,148px);height:auto;pointer-events:none;
+ filter:drop-shadow(0 3px 5px #143a2820);
+}
+@media(min-width:771px) and (max-width:1090px){
+ #home #mascotTalk[data-an]{right:-13px;width:max(27%,calc(100% - 328px))!important}
+}
+@media(max-width:660px){
+ #home #mascotTalk[data-an]{width:70px!important;bottom:6px;right:-2px}
+}
